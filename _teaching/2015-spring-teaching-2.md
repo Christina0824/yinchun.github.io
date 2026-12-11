@@ -7,6 +7,8 @@ type: "Workshop"
 permalink: /teaching/2025-winter-workshop
 venue: "National Taipei University of Technology"
 date: 2025-02-15
+end_date: 2025-02-16
+organizer: "National Taipei University of Technology (College of Humanities and Social Sciences, Teacher Education Center, Educational Big Data Microprogram, and Graduate Institute of Technical and Vocational Education); Comparative Education Society of Taiwan"
 location: "Taipei, Taiwan"
 ---
 

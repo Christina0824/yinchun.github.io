@@ -1,0 +1,36 @@
+.cv-summary__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: .9rem 1.5rem;
+}
+
+.cv-summary .cv-summary__download {
+  display: inline-block;
+  padding: .6rem .8rem;
+  color: var(--pub-ink);
+  background: var(--pub-mint);
+  border: 1px solid var(--pub-accent);
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.cv-summary .cv-summary__record {
+  grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+}
+
+.cv-summary__period {
+  margin: 0;
+  color: var(--pub-secondary);
+  font-size: .9rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 43rem) {
+  .cv-summary .cv-summary__record {
+    grid-template-columns: 1fr;
+    gap: .25rem;
+  }
+}

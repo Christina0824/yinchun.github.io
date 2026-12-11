@@ -7,6 +7,7 @@ type: "Workshop"
 permalink: /teaching/2025-spring-workshop-ai-qgis
 venue: "National Taipei University of Technology"
 date: 2025-03-27
+organizer: "Taiwan Association for Institutional Research (TAIR)"
 location: "Taipei, Taiwan"
 ---
 

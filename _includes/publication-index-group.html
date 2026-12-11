@@ -1,0 +1,30 @@
+<section id="{{ include.id }}" class="publication-index__group" aria-labelledby="{{ include.id }}-title">
+  <h2 id="{{ include.id }}-title">{{ include.label }}</h2>
+  {% for work in include.records %}
+    <article class="publication-index__record">
+      {% if work.date %}<time datetime="{{ work.date | date: '%Y-%m-%d' }}">{{ work.date | date: '%Y' }}</time>{% endif %}
+      <div>
+        <h3><a href="{{ work.url | relative_url }}">{{ work.title | escape }}</a></h3>
+        {% if work.venue %}<p class="publication-index__venue">{{ work.venue | escape }}</p>{% endif %}
+        {% if work.paperurl or work.slidesurl or work.bibtexurl %}
+          <p class="publication-index__resources">
+            {% if work.paperurl %}
+              <a href="{{ work.paperurl | escape }}">{% if work.paperurl contains 'doi.org/' %}DOI{% elsif page.lang == "zh-TW" %}閱讀論文{% else %}Read paper{% endif %}</a>
+            {% endif %}
+            {% if work.slidesurl %}<a href="{{ work.slidesurl | escape }}">{% if page.lang == "zh-TW" %}簡報{% else %}Slides{% endif %}</a>{% endif %}
+            {% if work.bibtexurl %}<a href="{{ work.bibtexurl | escape }}">BibTeX</a>{% endif %}
+          </p>
+        {% endif %}
+        {% if work.citation or work.excerpt %}
+          <details class="publication-index__details">
+            <summary>{% if page.lang == "zh-TW" %}作者與引用資訊{% else %}Authors and citation{% endif %}</summary>
+            {% if work.citation %}<p>{{ work.citation | escape }}</p>{% endif %}
+            {% if work.excerpt %}{{ work.excerpt | markdownify }}{% endif %}
+          </details>
+        {% endif %}
+      </div>
+    </article>
+  {% else %}
+    <p>{% if page.lang == "zh-TW" %}此分類目前沒有項目。{% else %}There are no entries in this category yet.{% endif %}</p>
+  {% endfor %}
+</section>

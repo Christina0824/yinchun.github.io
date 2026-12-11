@@ -1,0 +1,74 @@
+- id: appointments
+  heading:
+    zh: 現職與訪問經歷
+    en: Current and Visiting Appointments
+  entries:
+    - zh:
+        period: 現職
+        title: 國家教育研究院
+        detail: 博士後研究員
+      en:
+        period: Current
+        title: National Academy for Educational Research, Taiwan
+        detail: Postdoctoral Researcher
+    - zh:
+        period: "2025 年 8 月–2026 年 8 月"
+        title: 賓夕法尼亞州立大學
+        detail: 教育政策研究系訪問學者
+      en:
+        period: Aug 2025–Aug 2026
+        title: The Pennsylvania State University
+        detail: Visiting Scholar, Department of Education Policy Studies
+
+- id: education
+  heading:
+    zh: 學歷
+    en: Education
+  entries:
+    - period: "2026"
+      zh:
+        title: 國立臺北科技大學
+        detail: 技術及職業教育博士
+      en:
+        title: National Taipei University of Technology
+        detail: Ph.D. in Technical and Vocational Education
+    - period: "2018"
+      zh:
+        title: 國立屏東大學
+        detail: 體育碩士，另修習特殊教育師資培育學程
+      en:
+        title: National Pingtung University
+        detail: M.A. in Physical Education; Special Education Teacher Preparation Program
+    - period: "2014"
+      zh:
+        title: 國立體育大學
+        detail: 適應體育學士
+      en:
+        title: National Taiwan Sport University
+        detail: B.A. in Adapted Physical Education
+
+- id: experience
+  heading:
+    zh: 學術服務與教學經歷
+    en: Academic Service and Teaching Experience
+  entries:
+    - zh:
+        period: "2024 年 12 月–2025 年 5 月"
+        title: 台灣校務研究專業協會（TAIR）
+        detail: 執行秘書
+      en:
+        period: Dec 2024–May 2025
+        title: Taiwan Association for Institutional Research (TAIR)
+        detail: Executive Secretary
+    - zh:
+        period: "2020 年 8 月–2021 年 6 月"
+        title: 國小資源班代理教師
+      en:
+        period: Aug 2020–Jun 2021
+        title: Substitute Teacher, Elementary School Resource Classroom
+    - zh:
+        period: "2018 年 8 月–2020 年 6 月"
+        title: 國小代理教師
+      en:
+        period: Aug 2018–Jun 2020
+        title: Substitute Teacher, Elementary School

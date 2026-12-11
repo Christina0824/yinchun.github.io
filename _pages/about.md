@@ -1,37 +1,87 @@
 ---
 permalink: /
-title: "About me"
+title: Yin-Chun Lin
+description: Academic website of Yin-Chun Lin
 lang: en
 translation_url: /zh-tw/
-author_profile: true
+layout: zh-home
+author_profile: false
 redirect_from:
   - /about/
   - /about.html
 ---
 
-## Yin-Chun Lin
+  <header class="flow-preview__scene flow-preview__opening">
+    <div>
+      <h1 id="home-title">{{ page.title }}</h1>
+      <p class="flow-preview__role">Postdoctoral Researcher<br>National Academy for Educational Research, Taiwan</p>
+      <p class="flow-preview__intro">I use large-scale data to study how educational opportunities are distributed and how policies and collaboration networks shape the production and diffusion of scientific knowledge.</p>
+      <a class="flow-preview__next" href="#research">Explore my research <span aria-hidden="true">↓</span></a>
+    </div>
+    {% assign avatar = site.author.avatar %}
+    {% if avatar %}
+      {% unless avatar contains '://' %}{% assign avatar = avatar | prepend: '/images/' | relative_url %}{% endunless %}
+      <img class="flow-preview__portrait" src="{{ avatar | escape }}" alt="Yin-Chun Lin" width="320" height="320" fetchpriority="high">
+    {% endif %}
+  </header>
 
-**Postdoctoral Researcher**  
-National Academy for Educational Research, Taiwan  
+  <section id="research" class="flow-preview__scene flow-preview__research" aria-labelledby="flow-research-title">
+    <img class="flow-preview__photo" src="{{ '/images/zh-home-research.jpg' | relative_url }}" alt="" width="1440" height="960" loading="lazy">
+    <div>
+      <h2 id="flow-research-title">Research</h2>
+      <p>My work spans education policy and comparative education, as well as higher education, science policy, and innovation.</p>
+      <p class="flow-preview__links">
+        <a href="{{ '/publications/' | relative_url }}">Publications <span aria-hidden="true">↗</span></a>
+        <a href="{{ '/projects/' | relative_url }}">Research projects <span aria-hidden="true">↗</span></a>
+      </p>
+    </div>
+  </section>
 
-Ph.D. in Technical and Vocational Education  
-National Taipei University of Technology  
+  <section id="talks" class="flow-preview__scene flow-preview__talks" aria-labelledby="flow-talks-title">
+    <div>
+      <h2 id="flow-talks-title">Talks</h2>
+      <p>My invited talks explore how data science can inform higher education research, policy analysis, and research evaluation.</p>
+      <p class="flow-preview__links">
+        <a href="{{ '/talks/' | relative_url }}">Talks and presentations <span aria-hidden="true">↗</span></a>
+      </p>
+    </div>
+    <img class="flow-preview__photo flow-preview__photo--talks" src="{{ '/images/zh-home-talks.jpg' | relative_url }}" alt="" width="1440" height="960" loading="lazy" decoding="async">
+  </section>
 
-The Pennsylvania State University<br />
-Visiting Scholar (2025–2026)
+  <section id="teaching" class="flow-preview__scene flow-preview__teaching" aria-labelledby="flow-teaching-title">
+    <img class="flow-preview__photo flow-preview__photo--teaching" src="{{ '/images/zh-home-teaching.jpg' | relative_url }}" alt="" width="1440" height="960" loading="lazy" decoding="async">
+    <div>
+      <h2 id="flow-teaching-title">Teaching</h2>
+      <p>In hands-on workshops, participants use practical examples to integrate data analysis methods and research tools into their own workflows.</p>
+      <p class="flow-preview__links">
+        <a href="{{ '/teaching/' | relative_url }}">Teaching and workshops <span aria-hidden="true">↗</span></a>
+      </p>
+    </div>
+  </section>
 
----
-
-I am a postdoctoral researcher at the **National Academy for Educational Research (NAER), Taiwan**, working at the intersection of **education, science and innovation studies, and computational social science**.
-
-My research examines how **institutions, policies, and collaboration networks shape the production, diffusion, and distribution of knowledge and opportunity**. I am particularly interested in using large-scale empirical data to understand how educational and research systems operate, how inequalities emerge across institutions and populations, and how policy environments influence these processes.
-
-My research currently spans two closely connected areas. The first focuses on **education policy and international comparative education**, including international large-scale assessments, educational inequality, and cross-national comparisons. The second focuses on **higher education, science policy, and innovation systems**, particularly scientific knowledge production, international research collaboration, university–industry linkages, and the relationship between academic research and technological innovation.
-
-Methodologically, I work with large-scale datasets including **international education data, scientific publications, patents, and institutional data**. My research combines **econometric analysis, bibliometrics, social network analysis, spatial analysis, time-series methods, and natural language processing**.
-
-Across these areas, my broader goal is to connect **rigorous empirical analysis with substantive questions in education, science, and innovation policy**, using computational methods not simply as technical tools, but as a way to uncover patterns and mechanisms that are difficult to observe through conventional approaches.
-
-See my [projects]({{ '/projects/' | relative_url }}) and [publications]({{ '/publications/' | relative_url }}) for current and completed research. More information about my academic background and research experience is available in my [CV]({{ '/cv/' | relative_url }}).
-
----
+  <section id="profile" class="flow-preview__scene flow-preview__profile" aria-labelledby="flow-profile-title">
+    <div>
+      <h2 id="flow-profile-title">Academic Background</h2>
+      <dl class="flow-preview__roles">
+        <div>
+          <dt>National Academy for Educational Research</dt>
+          <dd>Postdoctoral Researcher</dd>
+        </div>
+        <div>
+          <dt>The Pennsylvania State University, Department of Education Policy Studies</dt>
+          <dd>Visiting Scholar (2025–2026)</dd>
+        </div>
+        <div>
+          <dt>National Taipei University of Technology</dt>
+          <dd>Ph.D. in Technical and Vocational Education</dd>
+        </div>
+      </dl>
+      <p class="flow-preview__links">
+        <a href="{{ '/cv/' | relative_url }}">Full CV <span aria-hidden="true">↗</span></a>
+        {% if site.author.googlescholar %}<a href="{{ site.author.googlescholar | escape }}">Google Scholar</a>{% endif %}
+        {% if site.author.orcid %}<a href="{{ site.author.orcid | escape }}">ORCID</a>{% endif %}
+        {% if site.author.email %}<a href="mailto:{{ site.author.email | escape }}">Email</a>{% endif %}
+      </p>
+    </div>
+    <img class="flow-preview__photo flow-preview__photo--profile" src="{{ '/images/zh-home-profile.jpg' | relative_url }}" alt="" width="800" height="1200" loading="lazy" decoding="async">
+  </section>

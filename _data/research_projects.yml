@@ -1,0 +1,57 @@
+- id: biomedical-innovation
+  period: "1980–2019"
+  image:
+    path: /images/biomedical-map.png
+    width: 3507
+    height: 2480
+  zh:
+    short_title: 臺灣生醫創新
+    title: 臺灣生醫領域學術研究與產業創新的空間關係
+    question: 臺灣各地的生醫學術研究與本地專利活動有何關聯？這種關聯是否也延伸到鄰近地區？
+    findings:
+      - 生醫學術研究與產業創新皆呈現顯著的空間群聚。
+      - 空間模型估計顯示，學術研究與本地較活躍的生醫專利活動有關，也觀察到正向的鄰近地區外溢效果。
+    methods: 分析生醫研究與專利的空間分布，結合自然語言處理、深度學習、探索性空間資料分析與空間杜賓模型。
+    implications: 研究結果有助於理解臺灣大學政策與產學合作的區域連結。
+    figure_title: 帶有學術研究與產業創新群聚標示的臺灣地圖
+    figure_note: 以兩張地圖對照空間群聚的位置；鄰近地區的外溢效果來自空間模型估計。
+  en:
+    short_title: Biomedical innovation
+    title: Spatial Links Between Academic Research and Industrial Innovation in Taiwan’s Biomedical Sector
+    question: How is biomedical academic research related to patenting in the same area? Does that relationship extend to neighboring areas?
+    findings:
+      - Academic research and industrial innovation in the biomedical sector both showed significant spatial clustering.
+      - Spatial model estimates linked academic research to greater local biomedical patenting and indicated positive spillovers into neighboring areas.
+    methods: The study analyzes biomedical research and patent activity using natural language processing, deep learning, exploratory spatial data analysis, and a spatial Durbin model.
+    implications: The findings help explain regional linkages relevant to university policy and university–industry collaboration in Taiwan.
+    figure_title: Maps of academic research and industrial innovation clusters in Taiwan
+    figure_note: The maps show where activity clusters. The spillover findings come from the spatial model estimates.
+
+- id: semiconductor-innovation
+  period: "1980–2019"
+  image:
+    path: /images/0210_Figure_3_Publication_Trends.png
+    width: 1326
+    height: 796
+  zh:
+    short_title: 臺灣半導體創新
+    title: 臺灣半導體知識基礎中的學術研究、協作與創新
+    question: 臺灣半導體學術研究和專利活動如何共同變化？國內研究與具國際連結的研究，和專利活動的關聯有何差異？
+    findings:
+      - 具國際連結的研究與專利活動呈現較強的雙向動態關係，尤見於國際合著、協作強度及跨國大學間合作。
+      - 以國內為主的出版產出和國內大學合作，與專利活動的關聯較弱。
+    methods: 使用 Scopus 出版品與專利件數，比較國內與國際研究管道，並區分不同的機構協作形式。
+    implications: 分析凸顯跨境知識整合在創新導向科學政策中的重要性。
+    figure_title: 物理科學領域的學術出版與專利件數趨勢
+    figure_note: 圖中並列出版品與專利件數的長期變化；不同協作形式與專利的雙向關聯來自後續分析。
+  en:
+    short_title: Semiconductor innovation
+    title: Academic Research, Collaboration, and Innovation in Taiwan’s Semiconductor Knowledge Base
+    question: How did Taiwan’s semiconductor research and patenting evolve together? How did the relationship with patenting differ between domestic and internationally connected research?
+    findings:
+      - Internationally connected research showed stronger two-way dynamics with patenting, particularly for international co-authorship, collaboration intensity, and cross-border university ties.
+      - Domestic publication output and collaboration among domestic universities were less strongly linked to patenting.
+    methods: The study uses Scopus publication and patent counts to compare domestic and international research channels and different forms of institutional collaboration.
+    implications: The analysis highlights the role of cross-border knowledge integration in innovation-oriented science policy.
+    figure_title: Publication and patent trends in the physical sciences
+    figure_note: The chart shows long-run trends in publication and patent counts. The findings on two-way relationships and types of collaboration come from the subsequent analysis.

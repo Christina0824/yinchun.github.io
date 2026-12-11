@@ -7,6 +7,7 @@ type: "Workshop"
 permalink: /teaching/2026-yuntech-workshop
 venue: "National Yunlin University of Science and Technology (YunTech)"
 date: 2026-09-15
+organizer: "National Yunlin University of Science and Technology (YunTech) and Taiwan Association for Institutional Research (TAIR)"
 location: "Yunlin, Taiwan"
 ---
 

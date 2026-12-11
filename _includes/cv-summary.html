@@ -1,0 +1,42 @@
+{% if page.lang == "zh-TW" %}
+  {% assign language_key = "zh" %}
+  {% assign name = "林胤均" %}
+  {% assign download_label = "下載英文履歷（PDF）" %}
+  {% assign nav_label = "履歷章節" %}
+{% else %}
+  {% assign language_key = "en" %}
+  {% assign name = "Yin-Chun Lin" %}
+  {% assign download_label = "Download CV (PDF)" %}
+  {% assign nav_label = "CV sections" %}
+{% endif %}
+{% assign groups = site.data.cv_summary %}
+
+<header class="publication-index__header cv-summary__header">
+  <div>
+    <h1 id="cv-title">{{ page.title | escape }}</h1>
+    <p>{{ name }}</p>
+  </div>
+  <a class="cv-summary__download" href="{{ '/files/CV_YinChunLin.pdf' | relative_url }}" download>{{ download_label }}</a>
+</header>
+
+<nav class="publication-index__nav" aria-label="{{ nav_label }}">
+  {% for group in groups %}
+    <a href="#{{ group.id }}">{{ group.heading[language_key] | escape }}</a>
+  {% endfor %}
+</nav>
+
+{% for group in groups %}
+  <section class="publication-index__group" id="{{ group.id }}" aria-labelledby="{{ group.id }}-title">
+    <h2 id="{{ group.id }}-title">{{ group.heading[language_key] | escape }}</h2>
+    {% for record in group.entries %}
+      {% assign copy = record[language_key] %}
+      <article class="publication-index__record cv-summary__record">
+        <p class="cv-summary__period">{{ copy.period | default: record.period | escape }}</p>
+        <div>
+          <h3>{{ copy.title | escape }}</h3>
+          {% if copy.detail %}<p class="publication-index__venue">{{ copy.detail | escape }}</p>{% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+{% endfor %}

@@ -1,0 +1,65 @@
+{% if page.lang == 'zh-TW' %}
+  {% assign language_key = 'zh' %}
+  {% assign intro = '從生醫與半導體兩個領域，理解學術研究與協作如何連結到臺灣的產業創新。' %}
+  {% assign nav_label = '研究計畫導覽' %}
+  {% assign period_label = '資料期間' %}
+  {% assign question_label = '研究問題' %}
+  {% assign findings_label = '主要發現' %}
+  {% assign methods_label = '資料與方法' %}
+  {% assign implications_label = '政策意涵' %}
+  {% assign figure_label = '查看原圖' %}
+{% else %}
+  {% assign language_key = 'en' %}
+  {% assign intro = 'Two projects examine how academic research and collaboration connect to industrial innovation in Taiwan’s biomedical and semiconductor sectors.' %}
+  {% assign nav_label = 'Research project navigation' %}
+  {% assign period_label = 'Study period' %}
+  {% assign question_label = 'Research question' %}
+  {% assign findings_label = 'Key findings' %}
+  {% assign methods_label = 'Data and methods' %}
+  {% assign implications_label = 'Policy implications' %}
+  {% assign figure_label = 'View full-size figure' %}
+{% endif %}
+
+<header class="publication-index__header">
+  <h1 id="project-title">{{ page.title | escape }}</h1>
+  <p>{{ intro }}</p>
+</header>
+<nav class="publication-index__nav" aria-label="{{ nav_label }}">
+  {% for project in site.data.research_projects %}
+    {% assign copy = project[language_key] %}
+    <a href="#{{ project.id }}">{{ copy.short_title | escape }}</a>
+  {% endfor %}
+</nav>
+
+{% for project in site.data.research_projects %}
+  {% assign copy = project[language_key] %}
+  <section id="{{ project.id }}" class="publication-index__group project-index__project" aria-labelledby="{{ project.id }}-title">
+    <header class="project-index__project-heading">
+      <p>{{ period_label }} · {{ project.period }}</p>
+      <h2 id="{{ project.id }}-title">{{ copy.title | escape }}</h2>
+    </header>
+    <div class="project-index__body">
+      <div class="project-index__summary">
+        <h3>{{ question_label }}</h3>
+        <p>{{ copy.question | escape }}</p>
+        <h3>{{ findings_label }}</h3>
+        <ul>
+          {% for finding in copy.findings %}<li>{{ finding | escape }}</li>{% endfor %}
+        </ul>
+        <details class="publication-index__details">
+          <summary>{{ methods_label }}</summary>
+          <p>{{ copy.methods | escape }}</p>
+          <p><strong>{{ implications_label }}</strong> {{ copy.implications | escape }}</p>
+        </details>
+      </div>
+      <figure class="project-index__figure">
+        <img src="{{ project.image.path | relative_url }}" alt="{{ copy.figure_title | escape }}" width="{{ project.image.width }}" height="{{ project.image.height }}" loading="lazy" decoding="async">
+        <figcaption>
+          <strong>{{ copy.figure_title | escape }}</strong>
+          <p>{{ copy.figure_note | escape }}</p>
+          <a href="{{ project.image.path | relative_url }}">{{ figure_label }}</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+{% endfor %}

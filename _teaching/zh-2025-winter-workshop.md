@@ -7,6 +7,8 @@ permalink: /zh-tw/teaching/2025-winter-workshop/
 translation_url: /teaching/2025-winter-workshop
 venue: "國立臺北科技大學"
 date: 2025-02-15
+end_date: 2025-02-16
+organizer: "國立臺北科技大學（人文與社會科學學院、師資培育中心、教育大數據微學程、技術及職業教育研究所）、中華民國比較教育學會"
 location: "臺灣臺北"
 ---
 

@@ -1,0 +1,37 @@
+{% if page.lang == "zh-TW" %}
+  {% assign records = site.publications | where: "lang", "zh-TW" %}
+  {% assign journal_label = "期刊論文" %}
+  {% assign chapter_label = "專書章節" %}
+  {% assign conference_label = "研討會論文" %}
+  {% assign nav_label = "研究成果分類" %}
+{% else %}
+  {% assign records = site.publications | where_exp: "item", "item.lang != 'zh-TW'" %}
+  {% assign journal_label = "Journal articles" %}
+  {% assign chapter_label = "Book chapters" %}
+  {% assign conference_label = "Conference papers" %}
+  {% assign nav_label = "Publication categories" %}
+{% endif %}
+{% assign journals = records | where: "category", "journal articles" | sort: "date" | reverse %}
+{% assign chapters = records | where: "category", "book chapters" | sort: "date" | reverse %}
+{% assign conferences = records | where: "category", "conference papers" | sort: "date" | reverse %}
+{% assign total = journals.size | plus: chapters.size | plus: conferences.size %}
+
+<header class="publication-index__header">
+  <h1 id="publication-title">{{ page.title | escape }}</h1>
+  <p>
+    {% if page.lang == "zh-TW" %}共 {{ total }} 項成果{% else %}{{ total }} publications{% endif %}
+    {% if site.author.googlescholar %}
+      <span aria-hidden="true">·</span>
+      <a href="{{ site.author.googlescholar | escape }}">Google Scholar</a>
+    {% endif %}
+  </p>
+</header>
+<nav class="publication-index__nav" aria-label="{{ nav_label }}">
+  <a href="#journal-articles">{{ journal_label }} <span>{{ journals.size }}</span></a>
+  <a href="#book-chapters">{{ chapter_label }} <span>{{ chapters.size }}</span></a>
+  <a href="#conference-papers">{{ conference_label }} <span>{{ conferences.size }}</span></a>
+</nav>
+
+{% include publication-index-group.html id="journal-articles" label=journal_label records=journals %}
+{% include publication-index-group.html id="book-chapters" label=chapter_label records=chapters %}
+{% include publication-index-group.html id="conference-papers" label=conference_label records=conferences %}

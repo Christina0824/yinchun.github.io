@@ -7,6 +7,7 @@ permalink: /zh-tw/teaching/2025-spring-workshop-ai-qgis/
 translation_url: /teaching/2025-spring-workshop-ai-qgis
 venue: "國立臺北科技大學"
 date: 2025-03-27
+organizer: "台灣校務研究專業協會（TAIR）"
 location: "臺灣臺北"
 ---
 

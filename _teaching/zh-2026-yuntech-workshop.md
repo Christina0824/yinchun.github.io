@@ -7,6 +7,7 @@ permalink: /zh-tw/teaching/2026-yuntech-workshop/
 translation_url: /teaching/2026-yuntech-workshop
 venue: "國立雲林科技大學（雲科大）"
 date: 2026-09-15
+organizer: "國立雲林科技大學、台灣校務研究專業協會（TAIR）"
 location: "臺灣雲林"
 ---
 
