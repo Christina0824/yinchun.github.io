@@ -13,7 +13,7 @@ author_profile: false
       <p class="flow-preview__english" lang="en">Yin Chun Lin</p>
       <h1 id="home-title">{{ page.title }}</h1>
       <p class="flow-preview__role">國家教育研究院博士後研究員</p>
-      <p class="flow-preview__intro">我運用大規模實證資料，研究教育機會如何分配，以及政策與協作網絡如何形塑科學知識的生產與擴散。</p>
+      <p class="flow-preview__intro">我運用大規模資料研究高等教育與科學政策，聚焦學術自由、研究合作，以及大學研究與產業創新之間的關聯。</p>
       <a class="flow-preview__next" href="#research">向下看研究 <span aria-hidden="true">↓</span></a>
     </div>
     {% assign avatar = site.author.avatar %}

@@ -15,7 +15,7 @@ redirect_from:
     <div>
       <h1 id="home-title">{{ page.title }}</h1>
       <p class="flow-preview__role">Postdoctoral Researcher<br>National Academy for Educational Research, Taiwan</p>
-      <p class="flow-preview__intro">I use large-scale data to study how educational opportunities are distributed and how policies and collaboration networks shape the production and diffusion of scientific knowledge.</p>
+      <p class="flow-preview__intro">I use large-scale data to study higher education and science policy, focusing on academic freedom, research collaboration, and the links between university research and industrial innovation.</p>
       <a class="flow-preview__next" href="#research">Explore my research <span aria-hidden="true">↓</span></a>
     </div>
     {% assign avatar = site.author.avatar %}
