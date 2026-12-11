@@ -27,7 +27,7 @@ author_profile: false
     <img class="flow-preview__photo" src="{{ '/images/zh-home-research.jpg' | relative_url }}" alt="" width="1440" height="960" loading="lazy">
     <div>
       <h2 id="flow-research-title">研究</h2>
-      <p>我的研究聚焦教育政策與國際比較，以及高等教育、科學政策與創新。</p>
+      <p>我研究 OECD 國家的學術自由與 STEM 研究產出之間的關聯，也探討臺灣半導體與生醫領域中，大學研究如何連結產業創新。半導體研究特別關注國際合作與專利活動的關係。</p>
       <p class="flow-preview__links">
         <a href="{{ '/zh-tw/publications/' | relative_url }}">研究成果 <span aria-hidden="true">↗</span></a>
         <a href="{{ '/zh-tw/projects/' | relative_url }}">研究計畫 <span aria-hidden="true">↗</span></a>

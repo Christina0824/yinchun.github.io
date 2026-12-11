@@ -29,7 +29,7 @@ redirect_from:
     <img class="flow-preview__photo" src="{{ '/images/zh-home-research.jpg' | relative_url }}" alt="" width="1440" height="960" loading="lazy">
     <div>
       <h2 id="flow-research-title">Research</h2>
-      <p>My work spans education policy and comparative education, as well as higher education, science policy, and innovation.</p>
+      <p>I examine the relationship between academic freedom and STEM research output across OECD countries. I also study links between university research and industrial innovation in Taiwan’s semiconductor and biomedical sectors. My semiconductor research focuses on the relationship between international collaboration and patenting.</p>
       <p class="flow-preview__links">
         <a href="{{ '/publications/' | relative_url }}">Publications <span aria-hidden="true">↗</span></a>
         <a href="{{ '/projects/' | relative_url }}">Research projects <span aria-hidden="true">↗</span></a>
