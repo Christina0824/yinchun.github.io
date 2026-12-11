@@ -7,6 +7,7 @@ translation_url: /talks/2024-data-science-higher-education/
 type: "受邀演講"
 venue: "全國技專校院學生實務專題製作競賽暨成果展"
 date: 2024-05-17
+organizer: "教育部"
 location: "臺灣"
 ---
 

@@ -1,13 +1,9 @@
 ---
-layout: archive
+layout: event-index
 title: "演講與發表"
 permalink: /zh-tw/talks/
 lang: zh-TW
 translation_url: /talks/
-author_profile: true
+event_collection: talks
 ---
-
-{% assign chinese_talks = site.talks | where: "lang", "zh-TW" %}
-{% for post in chinese_talks reversed %}
-  {% include archive-single-talk.html %}
-{% endfor %}
+{% include event-index.html %}

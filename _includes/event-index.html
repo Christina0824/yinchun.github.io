@@ -1,0 +1,45 @@
+{% assign records = site[page.event_collection] %}
+{% if page.lang == 'zh-TW' %}
+  {% assign records = records | where: "lang", "zh-TW" %}
+  {% assign nav_label = '依年份跳轉' %}
+  {% assign organizer_label = '主辦單位' %}
+  {% assign missing_organizer = '未列' %}
+{% else %}
+  {% assign records = records | where_exp: "item", "item.lang != 'zh-TW'" %}
+  {% assign nav_label = 'Jump to year' %}
+  {% assign organizer_label = 'Organizer' %}
+  {% assign missing_organizer = 'Not listed' %}
+{% endif %}
+{% assign groups = records | sort: "date" | reverse | group_by_exp: "item", "item.date | date: '%Y'" %}
+
+<header class="publication-index__header">
+  <h1 id="event-index-title">{{ page.title | escape }}</h1>
+</header>
+
+{% if groups.size > 1 %}
+  <nav class="publication-index__nav" aria-label="{{ nav_label }}">
+    {% for group in groups %}<a href="#year-{{ group.name }}">{{ group.name }}</a>{% endfor %}
+  </nav>
+{% endif %}
+
+{% for group in groups %}
+  <section class="publication-index__group" id="year-{{ group.name }}" aria-labelledby="heading-{{ group.name }}">
+    <h2 id="heading-{{ group.name }}">{{ group.name }}</h2>
+    {% for entry in group.items %}
+      {% assign start = entry.date | date: "%Y-%m-%d" %}
+      <article class="publication-index__record event-index__record">
+        <p class="event-index__date">
+          <time datetime="{{ start }}">{{ start }}</time>
+          {% if entry.end_date %}
+            {% assign end = entry.end_date | date: "%Y-%m-%d" %}
+            – <time datetime="{{ end }}">{{ end }}</time>
+          {% endif %}
+        </p>
+        <div>
+          <h3><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h3>
+          <p class="publication-index__venue">{{ organizer_label }} · {{ entry.organizer | default: missing_organizer | escape }}</p>
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+{% endfor %}

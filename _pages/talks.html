@@ -1,19 +1,9 @@
 ---
-layout: archive
+layout: event-index
 title: "Talks and presentations"
 permalink: /talks/
 lang: en
 translation_url: /zh-tw/talks/
-author_profile: true
+event_collection: talks
 ---
-
-{% if site.talkmap_link == true %}
-
-<p style="text-decoration:underline;"><a href="/talkmap.html">See a map of all the places I've given a talk!</a></p>
-
-{% endif %}
-
-{% assign english_talks = site.talks | where_exp: "item", "item.lang != 'zh-TW'" %}
-{% for post in english_talks reversed %}
-  {% include archive-single-talk.html %}
-{% endfor %}
+{% include event-index.html %}

@@ -1,0 +1,22 @@
+.event-index .event-index__record {
+  grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr);
+}
+
+.event-index__date {
+  margin: 0;
+  line-height: 1.45;
+  color: var(--pub-secondary);
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.event-index__date time {
+  white-space: nowrap;
+}
+
+@media (max-width: 43rem) {
+  .event-index .event-index__record {
+    grid-template-columns: 1fr;
+    gap: .3rem;
+  }
+}

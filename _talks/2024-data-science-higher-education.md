@@ -7,6 +7,7 @@ translation_url: /zh-tw/talks/2024-data-science-higher-education/
 type: "Invited Talk"
 venue: "National Competition and Exhibition of Students’ Practical Projects for Technological and Vocational Colleges and Universities"
 date: 2024-05-17
+organizer: "Ministry of Education, Taiwan"
 location: "Taiwan"
 ---
 
