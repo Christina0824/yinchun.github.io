@@ -2,6 +2,11 @@
 
 <!-- start custom head snippets -->
 
+{% if page.layout == 'zh-home' %}
+<link rel="stylesheet" href="{{ '/assets/css/zh-home.css' | relative_url }}">
+<script src="{{ '/assets/js/section-language-switch.js' | relative_url }}" defer></script>
+{% endif %}
+
 {% if page.layout == 'event-index' %}
 <link rel="stylesheet" href="{{ '/assets/css/publication-index.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/event-index.css' | relative_url }}">

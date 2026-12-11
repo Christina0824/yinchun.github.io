@@ -1,0 +1,220 @@
+html,
+body {
+  background: #091f25;
+}
+
+body {
+  color: #effaf7;
+}
+
+.masthead,
+.masthead .greedy-nav,
+.masthead .masthead__menu-item,
+.masthead .greedy-nav .hidden-links {
+  background-color: #0c282e;
+}
+
+.masthead #site-nav a {
+  color: #e0f4ef;
+  border-color: #81d8d0;
+}
+
+.page__footer {
+  background-color: #0c282e;
+  color: #d0e9e4;
+  border-color: #315453;
+}
+
+#main.flow-preview {
+  width: min(calc(100% - 2.4rem), 64rem);
+  margin: 0 auto;
+  padding: 0;
+  isolation: isolate;
+}
+
+.flow-preview__backdrop {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(9, 31, 37, .98) 4%, rgba(9, 31, 37, .79) 58%, rgba(9, 31, 37, .49)),
+    url("../../images/zh-home-glass.jpg") center / cover no-repeat,
+    #091f25;
+}
+
+.flow-preview__scene {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, .78fr);
+  align-items: center;
+  gap: clamp(1.2rem, 5vw, 4rem);
+  min-height: calc(100svh - 4rem);
+  padding-block: clamp(2rem, 8vw, 5rem);
+}
+
+.flow-preview__english {
+  color: #a0ded5;
+  letter-spacing: .12em;
+  margin: 0;
+}
+
+.flow-preview__opening h1,
+.flow-preview__scene h2 {
+  font-family: "Songti TC", "Noto Serif TC", serif;
+  font-weight: 600;
+  line-height: 1.12;
+  margin: .18em 0;
+}
+
+.flow-preview__opening h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+}
+
+.flow-preview__role,
+.flow-preview__intro,
+.flow-preview__scene p {
+  max-width: 30em;
+  line-height: 1.8;
+}
+
+.flow-preview a {
+  color: #a7e9df;
+  text-underline-offset: .25em;
+}
+
+.flow-preview__next {
+  display: inline-flex;
+  align-items: center;
+  gap: .75em;
+  margin-top: .65rem;
+}
+
+.flow-preview__portrait {
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 12.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  outline: 1px solid #9ed8d2;
+  outline-offset: .4rem;
+}
+
+.flow-preview section {
+  scroll-margin-top: 4rem;
+  border-top: 1px solid #507372;
+}
+
+.flow-preview__scene h2 {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+}
+
+.flow-preview__research {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+}
+
+.flow-preview__talks {
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+}
+
+.flow-preview__teaching {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  align-content: center;
+  gap: clamp(1.15rem, 3.5vw, 2.75rem);
+}
+
+.flow-preview__profile {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
+}
+
+.flow-preview__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid #507372;
+}
+
+.flow-preview__photo--talks {
+  aspect-ratio: 16 / 10;
+}
+
+.flow-preview__photo--teaching {
+  aspect-ratio: 3 / 2;
+  max-height: 48svh;
+  object-position: 50% 60%;
+}
+
+.flow-preview__photo--profile {
+  justify-self: center;
+  width: min(100%, 17rem);
+  aspect-ratio: 4 / 5;
+}
+
+.flow-preview__roles {
+  max-width: 32rem;
+  margin: 1.2rem 0;
+  border-top: 1px solid #507372;
+}
+
+.flow-preview__roles > div {
+  padding: .55rem 0;
+  border-bottom: 1px solid #507372;
+}
+
+.flow-preview__roles dt {
+  margin: 0;
+  color: #effaf7;
+}
+
+.flow-preview__roles dd {
+  margin: .1rem 0 0;
+  color: #c3ddd9;
+}
+
+.flow-preview__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+}
+
+@media (max-width: 40rem) {
+  .flow-preview__opening {
+    grid-template-columns: minmax(0, 1fr) minmax(4.5rem, 25%);
+    gap: .9rem;
+  }
+
+  .flow-preview__opening h1 {
+    font-size: clamp(2.4rem, 8vw, 3rem);
+  }
+
+  .flow-preview__portrait {
+    outline-offset: .2rem;
+  }
+
+  .flow-preview section {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    align-content: center;
+  }
+
+  .flow-preview section.flow-preview__teaching {
+    gap: .85rem;
+  }
+
+  .flow-preview__photo--teaching {
+    width: calc(100% - 1.25rem);
+    aspect-ratio: 4 / 3;
+  }
+
+  .flow-preview__photo--profile {
+    justify-self: start;
+    width: min(100%, 12rem);
+  }
+
+  .flow-preview__backdrop {
+    background-position: 0 0, 69% center;
+  }
+}

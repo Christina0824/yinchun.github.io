@@ -1,35 +1,85 @@
 ---
 permalink: /zh-tw/
-title: "關於我"
-description: "林胤均的學術網站"
+title: 林胤均
+description: 林胤均的學術網站
 lang: zh-TW
 translation_url: /
-author_profile: true
+layout: zh-home
+author_profile: false
 ---
 
-## 林胤均
+  <header class="flow-preview__scene flow-preview__opening">
+    <div>
+      <p class="flow-preview__english" lang="en">Yin Chun Lin</p>
+      <h1 id="home-title">{{ page.title }}</h1>
+      <p class="flow-preview__role">國家教育研究院博士後研究員</p>
+      <p class="flow-preview__intro">我運用大規模實證資料，研究教育機會如何分配，以及政策與協作網絡如何形塑科學知識的生產與擴散。</p>
+      <a class="flow-preview__next" href="#research">向下看研究 <span aria-hidden="true">↓</span></a>
+    </div>
+    {% assign avatar = site.author.avatar %}
+    {% if avatar %}
+      {% unless avatar contains '://' %}{% assign avatar = avatar | prepend: '/images/' | relative_url %}{% endunless %}
+      <img class="flow-preview__portrait" src="{{ avatar | escape }}" alt="林胤均" width="320" height="320" fetchpriority="high">
+    {% endif %}
+  </header>
 
-國家教育研究院<br />
-**博士後研究員**
+  <section id="research" class="flow-preview__scene flow-preview__research" aria-labelledby="flow-research-title">
+    <img class="flow-preview__photo" src="{{ '/images/zh-home-research.jpg' | relative_url }}" alt="" width="1440" height="960" loading="lazy">
+    <div>
+      <h2 id="flow-research-title">研究</h2>
+      <p>我的研究聚焦教育政策與國際比較，以及高等教育、科學政策與創新。</p>
+      <p class="flow-preview__links">
+        <a href="{{ '/zh-tw/publications/' | relative_url }}">研究成果 <span aria-hidden="true">↗</span></a>
+        <a href="{{ '/zh-tw/projects/' | relative_url }}">研究計畫 <span aria-hidden="true">↗</span></a>
+      </p>
+    </div>
+  </section>
 
-國立臺北科技大學<br />
-技術及職業教育博士
+  <section id="talks" class="flow-preview__scene flow-preview__talks" aria-labelledby="flow-talks-title">
+    <div>
+      <h2 id="flow-talks-title">演講</h2>
+      <p>受邀演講與學術交流，涵蓋資料科學在高等教育研究、政策分析與學術評估中的應用。</p>
+      <p class="flow-preview__links">
+        <a href="{{ '/zh-tw/talks/' | relative_url }}">演講紀錄 <span aria-hidden="true">↗</span></a>
+      </p>
+    </div>
+    <img class="flow-preview__photo flow-preview__photo--talks" src="{{ '/images/zh-home-talks.jpg' | relative_url }}" alt="" width="1440" height="960" loading="lazy" decoding="async">
+  </section>
 
-賓夕法尼亞州立大學教育政策研究系<br />
-訪問學者（2025–2026）
+  <section id="teaching" class="flow-preview__scene flow-preview__teaching" aria-labelledby="flow-teaching-title">
+    <img class="flow-preview__photo flow-preview__photo--teaching" src="{{ '/images/zh-home-teaching.jpg' | relative_url }}" alt="" width="1440" height="960" loading="lazy" decoding="async">
+    <div>
+      <h2 id="flow-teaching-title">教學</h2>
+      <p>從實務案例出發，帶參與者把資料分析方法與研究工具用到自己的工作流程中。</p>
+      <p class="flow-preview__links">
+        <a href="{{ '/zh-tw/teaching/' | relative_url }}">教學與工作坊紀錄 <span aria-hidden="true">↗</span></a>
+      </p>
+    </div>
+  </section>
 
----
-
-現為臺灣**國家教育研究院（國教院）**博士後研究員，研究領域橫跨**教育、科學與創新研究，以及計算社會科學**。
-
-我的研究探討**制度、政策與協作網絡如何形塑知識與機會的生產、擴散及分配**。我特別關注如何運用大規模實證資料，理解教育與研究體系的運作方式、不同機構與群體之間不平等的形成，以及政策環境如何影響這些歷程。
-
-目前研究主要涵蓋兩個密切相關的面向。第一個面向聚焦於**教育政策與國際比較教育**，包括國際大型教育評量、教育不平等與跨國比較。第二個面向聚焦於**高等教育、科學政策與創新體系**，特別關注科學知識生產、國際研究合作、大學與產業連結，以及學術研究與技術創新之間的關係。
-
-在研究方法上，我運用的資料包括**國際教育資料、科學出版品、專利與機構資料**等大規模資料集，並結合**計量經濟分析、書目計量、社會網絡分析、空間分析、時間序列方法與自然語言處理**。
-
-整體而言，我希望以**嚴謹的實證分析回應教育、科學與創新政策的重要議題**。計算方法不只是技術工具，也能協助揭示傳統方法不易觀察的模式與機制。
-
-歡迎瀏覽我的[研究計畫]({{ '/zh-tw/projects/' | relative_url }})與[研究成果]({{ '/zh-tw/publications/' | relative_url }})，了解進行中與已完成的研究。關於我的學術背景與研究經歷，請參閱[履歷]({{ '/zh-tw/cv/' | relative_url }})。
-
----
+  <section id="profile" class="flow-preview__scene flow-preview__profile" aria-labelledby="flow-profile-title">
+    <div>
+      <h2 id="flow-profile-title">學經歷</h2>
+      <dl class="flow-preview__roles">
+        <div>
+          <dt>國家教育研究院</dt>
+          <dd>博士後研究員</dd>
+        </div>
+        <div>
+          <dt>賓夕法尼亞州立大學教育政策研究系</dt>
+          <dd>訪問學者（2025–2026）</dd>
+        </div>
+        <div>
+          <dt>國立臺北科技大學</dt>
+          <dd>技術及職業教育博士</dd>
+        </div>
+      </dl>
+      <p class="flow-preview__links">
+        <a href="{{ '/zh-tw/cv/' | relative_url }}">完整履歷 <span aria-hidden="true">↗</span></a>
+        {% if site.author.googlescholar %}<a href="{{ site.author.googlescholar | escape }}">Google Scholar</a>{% endif %}
+        {% if site.author.orcid %}<a href="{{ site.author.orcid | escape }}">ORCID</a>{% endif %}
+        {% if site.author.email %}<a href="mailto:{{ site.author.email | escape }}">電子郵件</a>{% endif %}
+      </p>
+    </div>
+    <img class="flow-preview__photo flow-preview__photo--profile" src="{{ '/images/zh-home-profile.jpg' | relative_url }}" alt="" width="800" height="1200" loading="lazy" decoding="async">
+  </section>
