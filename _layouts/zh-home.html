@@ -3,6 +3,8 @@ layout: default
 ---
 
 <main class="flow-preview" id="main" aria-labelledby="home-title" data-language-sections>
-  <div class="flow-preview__backdrop" aria-hidden="true"></div>
+  <div class="flow-preview__backdrop" aria-hidden="true">
+    <canvas class="flow-preview__glass" data-texture="{{ '/images/zh-home-glass.jpg' | relative_url }}"></canvas>
+  </div>
   {{ content }}
 </main>

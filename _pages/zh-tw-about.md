@@ -10,8 +10,10 @@ author_profile: false
 
   <header class="flow-preview__scene flow-preview__opening">
     <div>
-      <p class="flow-preview__english" lang="en">Yin Chun Lin</p>
-      <h1 id="home-title">{{ page.title }}</h1>
+      <div class="flow-preview__name">
+        <h1 id="home-title">{{ page.title }}</h1>
+        <span class="flow-preview__name-secondary" lang="en">{{ site.data.site_identity.name_en | escape }}</span>
+      </div>
       <p class="flow-preview__role">國家教育研究院博士後研究員</p>
       <p class="flow-preview__intro">我運用大規模資料研究高等教育與科學政策，聚焦學術自由、研究合作，以及大學研究與產業創新之間的關聯。</p>
       <a class="flow-preview__next" href="#research">向下看研究 <span aria-hidden="true">↓</span></a>

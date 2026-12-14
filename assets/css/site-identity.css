@@ -1,0 +1,103 @@
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-name-300-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-name-300-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Yuji Syuku";
+  src: url("../fonts/yuji-syuku-name.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+5747, U+6797, U+80E4;
+}
+
+.site-name span:lang(zh-TW),
+.flow-preview__name h1:lang(zh-TW),
+.flow-preview__name-secondary:lang(zh-TW) {
+  font-family: "Yuji Syuku", "Songti TC", "Noto Serif TC", serif;
+  font-weight: 400;
+}
+
+.site-name span:lang(en),
+.flow-preview__name h1:lang(en),
+.flow-preview__name-secondary:lang(en) {
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: .115em;
+}
+
+.site-name span:lang(en) {
+  font-style: italic;
+  letter-spacing: .095em;
+}
+
+#site-nav .masthead__menu-item--lg {
+  padding-right: clamp(.35rem, 2vw, 1.4rem);
+}
+
+#site-nav .site-name {
+  display: inline-flex;
+  align-items: baseline;
+  column-gap: .65rem;
+  white-space: nowrap;
+}
+
+#site-nav .masthead__menu-item--lg.selected .site-name {
+  border-bottom: 0;
+}
+
+.site-name__primary {
+  font-size: 1.03rem;
+  font-weight: 650;
+  letter-spacing: .015em;
+}
+
+.site-name__primary:lang(zh-TW) {
+  font-size: 1.14rem;
+  letter-spacing: .04em;
+}
+
+.site-name__secondary {
+  font-size: .76rem;
+  font-weight: 400;
+  letter-spacing: .04em;
+  opacity: .84;
+}
+
+@media (max-width: 44rem) {
+  #site-nav .site-name {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: .17rem;
+    padding-block: .28rem;
+    line-height: 1.2;
+  }
+
+  #site-nav .site-name__primary {
+    font-size: .98rem;
+  }
+
+  #site-nav .site-name__secondary {
+    font-size: .67rem;
+  }
+}
+
+@media (max-width: 25rem) {
+  #site-nav .language-switch a,
+  #site-nav #theme-toggle a {
+    margin-inline: .65rem;
+  }
+}

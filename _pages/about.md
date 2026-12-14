@@ -13,7 +13,10 @@ redirect_from:
 
   <header class="flow-preview__scene flow-preview__opening">
     <div>
-      <h1 id="home-title">{{ page.title }}</h1>
+      <div class="flow-preview__name">
+        <h1 id="home-title">{{ page.title }}</h1>
+        <span class="flow-preview__name-secondary" lang="zh-TW">{{ site.data.site_identity.name_zh | escape }}</span>
+      </div>
       <p class="flow-preview__role">Postdoctoral Researcher<br>National Academy for Educational Research, Taiwan</p>
       <p class="flow-preview__intro">I use large-scale data to study higher education and science policy, focusing on academic freedom, research collaboration, and the links between university research and industrial innovation.</p>
       <a class="flow-preview__next" href="#research">Explore my research <span aria-hidden="true">↓</span></a>

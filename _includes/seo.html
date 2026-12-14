@@ -6,12 +6,28 @@
 {% endif %}
 {% assign seo_url = seo_url | default: site.github.url %}
 
-{% if page.title %}
-  {% assign seo_title = page.title | append: " " | append: site.title_separator | append: " " | append: site.title %}
+{% assign title_language = page.lang | default: site.locale %}
+{% if title_language == "zh-TW" %}
+  {% assign title_name = site.data.site_identity.name_zh %}
+  {% assign homepage_label = "學術網站" %}
+  {% assign title_divider = "｜" %}
+{% else %}
+  {% assign title_name = site.data.site_identity.name_en %}
+  {% assign homepage_label = "Academic Website" %}
+  {% assign title_divider = " | " %}
+{% endif %}
+
+{% if page.layout == "zh-home" %}
+  {% assign seo_title = title_name | append: title_divider | append: homepage_label %}
+{% elsif page.title %}
+  {% assign title_text = page.title | markdownify | strip_html | strip_newlines %}
+  {% assign seo_title = title_text | append: title_divider | append: title_name %}
+{% else %}
+  {% assign seo_title = title_name %}
 {% endif %}
 
 {% if seo_title %}
-  {% assign seo_title = seo_title | markdownify | strip_html | strip_newlines | escape_once %}
+  {% assign seo_title = seo_title | escape_once %}
 {% endif %}
 
 {% if site.url %}

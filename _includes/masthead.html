@@ -22,7 +22,15 @@
         <button aria-label="{{ menu_aria }}" aria-expanded="false"><span class="navicon" aria-hidden="true"></span></button>
         <ul class="visible-links">
           <li class="masthead__menu-item masthead__menu-item--lg persist {% if page.url == home_url or page.url == '/index.html' %}selected{% endif %}">
-            <a href="{{ base_path }}{{ home_url }}">{{ site.title }}</a>
+            <a class="site-name" href="{{ base_path }}{{ home_url }}">
+              {% if page_lang == "zh-TW" %}
+                <span class="site-name__primary" lang="zh-TW">{{ site.data.site_identity.name_zh | escape }}</span>
+                <span class="site-name__secondary" lang="en">{{ site.data.site_identity.name_en | escape }}</span>
+              {% else %}
+                <span class="site-name__primary" lang="en">{{ site.data.site_identity.name_en | escape }}</span>
+                <span class="site-name__secondary" lang="zh-TW">{{ site.data.site_identity.name_zh | escape }}</span>
+              {% endif %}
+            </a>
           </li>
           {% for link in navigation %}
             {% if link.url contains 'http' %}
