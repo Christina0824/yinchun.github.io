@@ -28,6 +28,7 @@
     uniform float aspect;
     uniform float time;
     uniform vec4 pulses[8];
+    uniform vec2 directions[8];
 
     float backdropShade(float x) {
       return mix(0.98, 0.79, smoothstep(0.04, 0.58, x))
@@ -43,12 +44,13 @@
       }
 
       vec2 distanceScale = vec2(aspect, 1.0);
-      vec2 drift = vec2(0.86 + sin(time * 0.47) * 0.08, 0.44 + cos(time * 0.39) * 0.13);
+      vec2 drift = vec2(0.84 + sin(time * 0.65) * 0.11, 0.46 + cos(time * 0.51) * 0.18);
       vec2 fromDrift = (point - drift) * distanceScale;
-      float idle = exp(-dot(fromDrift, fromDrift) * 19.0) * smoothstep(0.49, 0.68, point.x);
-      vec2 refractBy = vec2(sin(time * 0.8 + point.y * 12.0), cos(time * 0.66 + point.x * 8.0)) * idle * 0.003;
-      float light = idle * 0.062;
-      float opacity = idle * 0.46;
+      float idle = exp(-dot(fromDrift, fromDrift) * 15.0) * smoothstep(0.52, 0.72, point.x);
+      float glint = (fromDrift.x + 0.65 * fromDrift.y) * 17.0;
+      vec2 refractBy = vec2(sin(time + point.y * 12.0), cos(time * 0.8 + point.x * 8.0)) * idle * 0.006;
+      float light = idle * (0.10 + 0.16 * exp(-glint * glint));
+      float opacity = idle * 0.55;
 
       for (int i = 0; i < 8; i++) {
         vec4 pulse = pulses[i];
@@ -56,20 +58,36 @@
         if (life <= 0.0) continue;
         vec2 delta = (point - pulse.xy) * distanceScale;
         float distance = length(delta);
-        float front = distance - (0.035 + pulse.z * 0.23);
-        float band = front * 25.0;
-        float lens = exp(-band * band) * life;
-        float wave = sin(front * 108.0);
-        refractBy += (delta / max(distance, 0.001)) / distanceScale * wave * lens * 0.036;
-        light += (0.16 + 0.13 * wave) * lens;
-        opacity += lens * 0.86;
+        vec2 direction = directions[i];
+        if (dot(direction, direction) > 0.5) {
+          vec2 across = vec2(-direction.y, direction.x);
+          float along = (dot(delta, direction) + 0.058) * 10.0;
+          float width = dot(delta, across) * 31.0;
+          float streak = exp(-along * along - width * width) * life;
+          float edge = exp(-width * width * 2.4);
+          refractBy += across / distanceScale * width * streak * 0.052;
+          light += (0.36 + 0.64 * edge) * streak;
+          opacity += streak * 1.34;
+        } else {
+          float front = distance - (0.034 + pulse.z * 0.27);
+          float band = front * 19.0;
+          float rim = front * 43.0;
+          float echoBand = (front + 0.064) * 32.0;
+          float lens = exp(-band * band) * life;
+          float edge = exp(-rim * rim) * life;
+          float echo = exp(-echoBand * echoBand) * life * smoothstep(0.10, 0.25, pulse.z);
+          float wave = sin(front * 93.0);
+          refractBy += (delta / max(distance, 0.001)) / distanceScale * wave * lens * 0.065;
+          light += 0.12 * lens + 0.57 * edge + 0.21 * echo;
+          opacity += lens * 0.92 + echo * 0.48;
+        }
       }
 
       vec2 samplePoint = coverOffset + clamp(point + refractBy, 0.0, 1.0) * coverScale;
       vec3 base = texture2D(glass, samplePoint).rgb;
       vec3 shade = vec3(0.035, 0.122, 0.145);
-      vec3 highlight = vec3(0.38, 0.87, 0.80);
-      vec3 color = mix(base, shade, backdropShade(point.x)) + highlight * light;
+      vec3 highlight = vec3(0.42, 0.98, 0.84);
+      vec3 color = mix(base, shade, backdropShade(point.x)) + highlight * min(light, 0.82);
       gl_FragColor = vec4(color, min(opacity, 0.92) * mask);
     }
   `;
@@ -108,9 +126,10 @@
   gl.uniform1i(gl.getUniformLocation(program, 'glass'), 0);
 
   const uniforms = Object.fromEntries(
-    ['coverScale', 'coverOffset', 'aspect', 'time', 'pulses[0]'].map(name => [name, gl.getUniformLocation(program, name)])
+    ['coverScale', 'coverOffset', 'aspect', 'time', 'pulses[0]', 'directions[0]'].map(name => [name, gl.getUniformLocation(program, name)])
   );
   const pulseValues = new Float32Array(32);
+  const directionValues = new Float32Array(16);
   const pulses = [];
   const photo = new Image();
   let ready = false;
@@ -143,10 +162,13 @@
     if (now - lastDraw < (pulses.length ? 14 : 33)) return;
     lastDraw = now;
     pulseValues.fill(0);
+    directionValues.fill(0);
     pulses.forEach((pulse, index) => {
       pulseValues.set([pulse.x, pulse.y, Math.max(0, now - pulse.time) / 1000, pulse.strength], index * 4);
+      directionValues.set(pulse.direction, index * 2);
     });
     gl.uniform4fv(uniforms['pulses[0]'], pulseValues);
+    gl.uniform2fv(uniforms['directions[0]'], directionValues);
     gl.uniform1f(uniforms.time, (now % 120000) / 1000);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
@@ -170,9 +192,9 @@
       && !event.target.closest('.masthead, .page__footer, a, button, input, img, h1, h2, p, dl, .flow-preview__name');
   }
 
-  function addPulse(event, strength) {
+  function addPulse(event, strength, direction = [0, 0]) {
     if (pulses.length === 8) pulses.shift();
-    pulses.push({ x: event.clientX / width, y: event.clientY / height, time: performance.now(), strength });
+    pulses.push({ x: event.clientX / width, y: event.clientY / height, time: performance.now(), strength, direction });
   }
 
   document.addEventListener('pointerdown', event => {
@@ -183,13 +205,15 @@
 
   document.addEventListener('pointermove', event => {
     if (!pointer || pointer.id !== event.pointerId) return;
-    const distance = Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y);
+    const dx = event.clientX - pointer.x;
+    const dy = event.clientY - pointer.y;
+    const distance = Math.hypot(dx, dy);
     if (event.pointerType === 'touch') {
       if (distance > 9) pointer.moved = true;
       return;
     }
-    if (distance < 20 || performance.now() - pointer.time < 65 || !isGlass(event)) return;
-    addPulse(event, Math.min(0.65, 0.42 + distance / 500));
+    if (distance < 15 || performance.now() - pointer.time < 44 || !isGlass(event)) return;
+    addPulse(event, Math.min(0.78, 0.52 + distance / 420), [dx / distance, dy / distance]);
     pointer = { ...pointer, x: event.clientX, y: event.clientY, time: performance.now() };
   }, { passive: true });
 
